@@ -1,0 +1,43 @@
+name: CI - Food Delivery Tracker Auth & JWT
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    name: Java 21 Security Tests & Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Generate ephemeral CI signing secret
+        run: |
+          echo "JWT_SIGNING_SECRET=$(openssl rand -base64 48)" >> "$GITHUB_ENV"
+
+      - name: Run JUnit 5 security and benchmark tests
+        run: mvn -B test
+
+      - name: Package Spring Boot artifact
+        run: mvn -B package -DskipTests
+
+      - name: Upload Surefire test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore

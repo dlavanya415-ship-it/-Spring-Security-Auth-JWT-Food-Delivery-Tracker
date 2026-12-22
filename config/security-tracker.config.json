@@ -1,0 +1,32 @@
+{
+  "dataset": {
+    "size": 40000,
+    "seed": 20261222
+  },
+  "pagination": {
+    "defaultPageSize": 25,
+    "maxPageSize": 100
+  },
+  "validation": {
+    "maxQueryLength": 120
+  },
+  "timingBudgetsMs": {
+    "seed": 1500,
+    "filter": 150,
+    "jwtVerify": 25
+  },
+  "jwt": {
+    "issuer": "food-delivery-tracker-auth",
+    "audience": "food-delivery-tracker-api",
+    "ttlSeconds": 900,
+    "clockSkewSeconds": 30,
+    "minSecretBytes": 32,
+    "secretEnvVar": "JWT_SIGNING_SECRET"
+  },
+  "roles": [
+    "ROLE_CUSTOMER",
+    "ROLE_COURIER",
+    "ROLE_DISPATCHER",
+    "ROLE_ADMIN"
+  ]
+}
